@@ -1,0 +1,358 @@
+/* ============ БАЗОВЫЕ СТИЛИ ============ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+    }
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #2c2c2c;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    background-image: 
+        url("images/body.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+main {
+    flex: 1;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ============ ШАПКА ============ */
+.header {
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #d2691e;
+    text-decoration: none;
+}
+
+.nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.nav__link {
+    text-decoration: none;
+    color: #444;
+    font-weight: 500;
+    transition: color 0.25s ease;
+    padding-bottom: 3px;
+    border-bottom: 2px solid transparent;
+}
+
+.nav__link:hover {
+    color: #d2691e;
+}
+
+.nav__link.active {
+    color: #d2691e;
+    border-bottom-color: #d2691e;
+}
+
+/* ============ ГЕРОЙ ============ */
+.hero {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.hero__title {
+    font-size: 2.4rem;
+    margin-bottom: 18px;
+    color: #5a3a1a;
+}
+
+.hero__text {
+    font-size: 1.15rem;
+    margin-bottom: 30px;
+    color: #6b4c2a;
+}
+
+/* ============ КНОПКА ============ */
+.btn {
+    display: inline-block;
+    background-color: #d2691e;
+    color: #fff;
+    padding: 12px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.25s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+    background-color: #b8561a;
+    transform: translateY(-2px);
+}
+
+/* ============ СЕКЦИИ ============ */
+.section {
+    padding: 60px 0;
+}
+
+.section--gray {
+    background-color: #f6efe7;
+}
+
+.section__title {
+    font-size: 1.9rem;
+    text-align: center;
+    margin-bottom: 35px;
+    color: #5a3a1a;
+}
+
+.section__text {
+    max-width: 760px;
+    margin: 0 auto 25px;
+    text-align: center;
+    font-size: 1.08rem;
+    color: #4a4a4a;
+}
+
+/* ============ КАРТОЧКИ ============ */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+}
+
+.card__img {
+    font-size: 3rem;
+    margin-bottom: 14px;
+}
+
+.card__title {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+    color: #5a3a1a;
+}
+
+.card__text {
+    color: #666;
+    margin-bottom: 16px;
+    font-size: 0.98rem;
+}
+
+.card__link {
+    color: #d2691e;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.card__link:hover {
+    color: #b8561a;
+}
+
+/* ============ РЕЦЕПТЫ ============ */
+.recipe {
+    background: #fff;
+    border-radius: 14px;
+    padding: 32px;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+}
+
+.recipe__title {
+    font-size: 1.6rem;
+    color: #d2691e;
+    margin-bottom: 8px;
+}
+
+.recipe__meta {
+    color: #888;
+    font-size: 0.92rem;
+    margin-bottom: 20px;
+}
+
+.recipe h3 {
+    margin: 18px 0 10px;
+    color: #5a3a1a;
+    font-size: 1.15rem;
+}
+
+.recipe__list {
+    padding-left: 22px;
+    color: #444;
+}
+
+.recipe__list li {
+    margin-bottom: 6px;
+}
+
+/* ============ ГАЛЕРЕЯ ============ */
+.gallery {
+    display: flex;
+    flex-direction: column;   /* карточки друг под другом */
+    gap: 24px;
+    max-width: 700px;         /* чтобы карточки не растягивались на весь экран */
+    margin: 0 auto;           /* центрируем всю колонку */
+}
+
+.gallery__item {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+    text-align: center;
+    padding: 20px;
+    transition: transform 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gallery__item:hover {
+    transform: scale(1.02);
+}
+
+.gallery__img {
+    width: 100%;
+    height: auto;             /* сохраняем пропорции картинки */
+    max-height: 500px;        /* ограничиваем высоту, чтобы не было огромных картинок */
+    object-fit: contain;      /* показываем картинку целиком, без обрезки */
+    border-radius: 10px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.gallery figcaption {
+    font-weight: 600;
+    color: #5a3a1a;
+    font-size: 1.1rem;
+}
+
+/* ============ ФОРМА ============ */
+.form {
+    max-width: 520px;
+    margin: 0 auto 40px;
+    background: #fff;
+    padding: 32px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+}
+
+.form__group {
+    margin-bottom: 18px;
+}
+
+.form__group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #5a3a1a;
+}
+
+.form__group input,
+.form__group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.form__group input:focus,
+.form__group textarea:focus {
+    outline: none;
+    border-color: #d2691e;
+}
+
+.contacts {
+    text-align: center;
+    color: #444;
+    font-size: 1.05rem;
+}
+
+.contacts p {
+    margin-bottom: 8px;
+}
+
+/* ============ ПОДВАЛ ============ */
+.footer {
+    background-color: #3a2a1a;
+    color: #f0e6dc;
+    text-align: center;
+    padding: 26px 20px;
+    margin-top: 40px;
+    font-size: 0.95rem;
+}
+
+/* ============ АДАПТИВНОСТЬ ============ */
+@media (max-width: 640px) {
+    .header__inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav {
+        gap: 14px;
+    }
+
+    .hero__title {
+        font-size: 1.8rem;
+    }
+
+    .section__title {
+        font-size: 1.5rem;
+    }
+
+    .recipe {
+        padding: 22px;
+    }
+}
